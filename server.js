@@ -92,7 +92,7 @@ let nextId = 4;
 // CONFIGURACIÓN CORS ACTUALIZADA - PERMITIR TU FRONTEND
 app.use(
   cors({
-    origin: true, // Permite TODOS los orígenes
+    origin: ['https://74f6nf.csb.app', 'https://*.csb.app'], // Permite TODOS los orígenes
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
