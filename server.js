@@ -89,10 +89,28 @@ let pacientes = [
 
 let nextId = 4;
 
-// CONFIGURACIÓN CORS ACTUALIZADA - PERMITIR TU FRONTEND
+// CONFIGURACIÓN CORS ACTUALIZADA - CORREGIDA PARA TU FRONTEND
 app.use(
   cors({
-    origin: ['https://74f6nf.csb.app', 'https://*.csb.app'], // Permite TODOS los orígenes
+    origin: function (origin, callback) {
+      // Lista de orígenes permitidos
+      const allowedOrigins = [
+        'https://6pyrnz.csb.app',     // TU CodeSandbox actual
+        'https://74f6nf.csb.app',     // CodeSandbox anterior
+        'http://localhost:3000',       // Desarrollo local
+        'http://localhost:3001',       // Puerto alternativo local
+      ];
+      
+      // Permitir requests sin origin (ej: Postman) o si está en la lista
+      if (!origin) return callback(null, true);
+      
+      // Permitir cualquier subdominio de csb.app para flexibilidad
+      if (origin.includes('.csb.app') || allowedOrigins.indexOf(origin) !== -1) {
+        callback(null, true);
+      } else {
+        callback(new Error('Not allowed by CORS: ' + origin));
+      }
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
@@ -137,6 +155,8 @@ app.get("/api/health", (req, res) => {
     status: "OK",
     message: "Backend de Honorarios Médicos funcionando",
     timestamp: new Date().toISOString(),
+    cors_enabled: true,
+    allowed_origins: "*.csb.app y localhost"
   });
 });
 
@@ -436,7 +456,7 @@ app.use((err, req, res, next) => {
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`🚀 Backend corriendo en puerto ${PORT}`);
   console.log(`📍 Health check: /api/health`);
-  console.log(`📊 CORS habilitado para TODOS los orígenes`);
+  console.log(`📊 CORS habilitado para CodeSandbox y localhost`);
   console.log(`📊 Endpoints disponibles:`);
   console.log(`   - GET /api/honorarios`);
   console.log(`   - GET /api/honorarios/estadisticas`);
